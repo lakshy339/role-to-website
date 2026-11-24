@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - All app data goes through hooks in src/lib/store.ts so swapping browser storage for the cloud database touches one module.
 - Shared shell/nav lives in src/components/AppShell.tsx, rendered from __root.
+- AI calls run only in server functions (src/lib/*.functions.ts) via @lovable.dev/ai-gateway; keys never reach the browser.

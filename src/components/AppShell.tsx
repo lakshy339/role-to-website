@@ -1,11 +1,12 @@
 import { Link, Outlet } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { LayoutDashboard, CalendarDays, ListTodo, Timer, NotebookPen, BarChart3, Armchair, Settings, Coffee } from "lucide-react";
+import { LayoutDashboard, CalendarDays, ListTodo, Timer, NotebookPen, BarChart3, Armchair, Settings, Coffee, Sparkles } from "lucide-react";
 import { usePrefs } from "@/lib/store";
 
 export const NAV = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
   { to: "/planner", label: "Planner", icon: CalendarDays },
+  { to: "/ai-plan", label: "AI Plan", icon: Sparkles },
   { to: "/tasks", label: "To-do", icon: ListTodo },
   { to: "/focus", label: "Pomodoro", icon: Timer },
   { to: "/notes", label: "Notes", icon: NotebookPen },
