@@ -5,3 +5,5 @@
 
 - [x] AI study plan generator page
 - [x] Polished PDF of project notes + palette for presentation
+- [x] Analytics for AI plan generation + sessions added
+- [ ] 3D animation redesign (waiting on user scope choice)

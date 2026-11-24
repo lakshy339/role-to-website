@@ -35,7 +35,11 @@ function AiPlanPage() {
     setLoading(true);
     try {
       const r = await gen({ data: { topic, examDate, hoursPerDay: Number(hours), today: todayKey(), notes } });
-      if (r.error) toast.error(r.error); else setPlan(r.plan);
+      if (r.error) toast.error(r.error);
+      else if (r.plan) {
+        setPlan(r.plan);
+        window.__lovableEvents?.track?.("project.ai_plan_generated", { session_count: r.plan.sessions.length, hours_per_day: Number(hours) });
+      }
     } catch (err) { toast.error(err instanceof Error ? err.message : "Something went wrong"); }
     finally { setLoading(false); }
   };
@@ -43,6 +47,7 @@ function AiPlanPage() {
   const addToPlanner = () => {
     if (!plan) return;
     setSchedules((prev) => [...prev, ...plan.sessions.map((s) => ({ id: uid(), subject: topic, topic: s.title, date: s.date, start: s.start, end: s.end, deadline: examDate, done: false }))]);
+    window.__lovableEvents?.track?.("project.ai_plan_sessions_added", { session_count: plan.sessions.length });
     toast.success(`${plan.sessions.length} sessions added to your planner`);
   };
 
