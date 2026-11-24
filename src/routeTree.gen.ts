@@ -11,13 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AiPlanRouteImport } from './routes/ai-plan'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as FocusRouteImport } from './routes/focus'
 import { Route as NotesRouteImport } from './routes/notes'
 import { Route as PlannerRouteImport } from './routes/planner'
 import { Route as ProgressRouteImport } from './routes/progress'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RoomRouteImport } from './routes/room'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TasksRouteImport } from './routes/tasks'
+import { Route as ChatIndexRouteImport } from './routes/chat.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -27,6 +30,11 @@ const IndexRoute = IndexRouteImport.update({
 const AiPlanRoute = AiPlanRouteImport.update({
   id: '/ai-plan',
   path: '/ai-plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FocusRoute = FocusRouteImport.update({
@@ -49,6 +57,11 @@ const ProgressRoute = ProgressRouteImport.update({
   path: '/progress',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RoomRoute = RoomRouteImport.update({
   id: '/room',
   path: '/room',
@@ -64,87 +77,113 @@ const TasksRoute = TasksRouteImport.update({
   path: '/tasks',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChatIndexRoute = ChatIndexRouteImport.update({
+  id: '/chat/',
+  path: '/chat/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ai-plan': typeof AiPlanRoute
+  '/auth': typeof AuthRoute
   '/focus': typeof FocusRoute
   '/notes': typeof NotesRoute
   '/planner': typeof PlannerRoute
   '/progress': typeof ProgressRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/room': typeof RoomRoute
   '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
+  '/chat/': typeof ChatIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ai-plan': typeof AiPlanRoute
+  '/auth': typeof AuthRoute
   '/focus': typeof FocusRoute
   '/notes': typeof NotesRoute
   '/planner': typeof PlannerRoute
   '/progress': typeof ProgressRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/room': typeof RoomRoute
   '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
+  '/chat': typeof ChatIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ai-plan': typeof AiPlanRoute
+  '/auth': typeof AuthRoute
   '/focus': typeof FocusRoute
   '/notes': typeof NotesRoute
   '/planner': typeof PlannerRoute
   '/progress': typeof ProgressRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/room': typeof RoomRoute
   '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
+  '/chat/': typeof ChatIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/ai-plan'
+    | '/auth'
     | '/focus'
     | '/notes'
     | '/planner'
     | '/progress'
+    | '/reset-password'
     | '/room'
     | '/settings'
     | '/tasks'
+    | '/chat/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/ai-plan'
+    | '/auth'
     | '/focus'
     | '/notes'
     | '/planner'
     | '/progress'
+    | '/reset-password'
     | '/room'
     | '/settings'
     | '/tasks'
+    | '/chat'
   id:
     | '__root__'
     | '/'
     | '/ai-plan'
+    | '/auth'
     | '/focus'
     | '/notes'
     | '/planner'
     | '/progress'
+    | '/reset-password'
     | '/room'
     | '/settings'
     | '/tasks'
+    | '/chat/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AiPlanRoute: typeof AiPlanRoute
+  AuthRoute: typeof AuthRoute
   FocusRoute: typeof FocusRoute
   NotesRoute: typeof NotesRoute
   PlannerRoute: typeof PlannerRoute
   ProgressRoute: typeof ProgressRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   RoomRoute: typeof RoomRoute
   SettingsRoute: typeof SettingsRoute
   TasksRoute: typeof TasksRoute
+  ChatIndexRoute: typeof ChatIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -161,6 +200,13 @@ declare module '@tanstack/react-router' {
       path: '/ai-plan'
       fullPath: '/ai-plan'
       preLoaderRoute: typeof AiPlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/focus': {
@@ -191,6 +237,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgressRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/room': {
       id: '/room'
       path: '/room'
@@ -212,19 +265,29 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TasksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/chat/': {
+      id: '/chat/'
+      path: '/chat'
+      fullPath: '/chat/'
+      preLoaderRoute: typeof ChatIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AiPlanRoute: AiPlanRoute,
+  AuthRoute: AuthRoute,
   FocusRoute: FocusRoute,
   NotesRoute: NotesRoute,
   PlannerRoute: PlannerRoute,
   ProgressRoute: ProgressRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   RoomRoute: RoomRoute,
   SettingsRoute: SettingsRoute,
   TasksRoute: TasksRoute,
+  ChatIndexRoute: ChatIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

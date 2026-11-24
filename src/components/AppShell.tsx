@@ -1,12 +1,16 @@
 import { Link, Outlet, useLocation } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { LayoutDashboard, CalendarDays, ListTodo, Timer, NotebookPen, BarChart3, Armchair, Settings, Coffee, Sparkles } from "lucide-react";
+import { LayoutDashboard, CalendarDays, ListTodo, Timer, NotebookPen, BarChart3, Armchair, Settings, Coffee, Sparkles, MessageCircleHeart, LogIn, LogOut } from "lucide-react";
 import { usePrefs } from "@/lib/store";
+import { useUser } from "@/lib/auth";
+import { supabase } from "@/integrations/supabase/client";
+import { ProfileSync } from "@/components/ProfileSync";
 
 export const NAV = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
   { to: "/planner", label: "Planner", icon: CalendarDays },
   { to: "/ai-plan", label: "AI Plan", icon: Sparkles },
+  { to: "/chat", label: "Study Buddy", icon: MessageCircleHeart },
   { to: "/tasks", label: "To-do", icon: ListTodo },
   { to: "/focus", label: "Pomodoro", icon: Timer },
   { to: "/notes", label: "Notes", icon: NotebookPen },
@@ -31,6 +35,7 @@ export function AppShell() {
     if (prefs.accent !== "pink") r.classList.add("accent-" + prefs.accent);
   }, [prefs.dark, prefs.accent]);
 
+  const user = useUser();
   const path = useLocation({ select: (l) => l.pathname });
   useEffect(() => {
     let cur: HTMLElement | null = null;
@@ -52,6 +57,7 @@ export function AppShell() {
 
   return (
     <div className="flex min-h-screen">
+      <ProfileSync />
       <div className="shapes3d" aria-hidden>
         {SHAPES.map((sh, i) => (
           <div key={i} className="shape3d" style={{ left: sh.x, top: sh.y, width: sh.s, height: sh.s, ["--s" as string]: sh.s, ["--c" as string]: sh.c, ["--dur" as string]: sh.d, animationDelay: `${-i * 3}s` }}>
@@ -73,6 +79,16 @@ export function AppShell() {
             </Link>
           ))}
         </nav>
+        <div className="mt-auto border-t border-border/60 pt-4">
+          {user ? (
+            <div className="space-y-2">
+              <div className="truncate text-xs text-muted-foreground">Signed in as<br /><span className="text-foreground">{user.email}</span></div>
+              <button onClick={async () => { await supabase.auth.signOut(); }} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"><LogOut size={18} /> Sign out</button>
+            </div>
+          ) : user === null ? (
+            <Link to="/auth" className="flex items-center gap-3 rounded-xl bg-pink px-3 py-2.5 text-sm font-medium text-foreground"><LogIn size={18} /> Sign in / Sign up</Link>
+          ) : null}
+        </div>
       </aside>
       <main className="flex-1 px-4 pb-24 pt-6 md:px-6 md:pb-8">
         <div key={path} className="page3d"><Outlet /></div>

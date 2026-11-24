@@ -67,3 +67,9 @@ export function streak(sessions: Session[], now = new Date()): number {
   while (days.has(todayKey(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
+
+export interface ChatSession { date: string; start: string; end: string; subject: string; topic: string; }
+export interface ChatMsg { id: string; role: "user" | "assistant"; text: string; sessions?: ChatSession[]; addedSessions?: number[]; done?: string[]; }
+export interface ChatThread { id: string; title: string; updatedAt: number; messages: ChatMsg[]; }
+export const EMPTY_CHATS: ChatThread[] = [];
+export const useChats = () => usePersisted("chats", EMPTY_CHATS);
