@@ -11,7 +11,7 @@ import { pageHead } from "@/lib/head";
 import { chatWithStudyBuddy } from "@/lib/chat.functions";
 import { uid, todayKey, useChats, useTasks, useNotes, useSchedules, useProfile, type ChatMsg, type ChatThread } from "@/lib/store";
 
-export const Route = createFileRoute("/chat/")({
+export const Route = createFileRoute("/chat/$threadId")({
   head: pageHead("Study Buddy chat", "Ask study questions, get personalized plans and add sessions to your planner."),
   component: ChatPage,
 });
