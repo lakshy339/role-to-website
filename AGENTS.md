@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All app data goes through hooks in src/lib/store.ts so swapping browser storage for the cloud database touches one module.
+- Shared shell/nav lives in src/components/AppShell.tsx, rendered from __root.
