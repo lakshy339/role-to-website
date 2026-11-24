@@ -34,3 +34,4 @@ use the editor.
 - Shared shell/nav lives in src/components/AppShell.tsx, rendered from __root.
 - AI calls run only in server functions (src/lib/*.functions.ts) via @lovable.dev/ai-gateway; keys never reach the browser.
 - The 3D Cozy Room (src/components/Room3D.tsx) is lazy-loaded behind ClientOnly so three.js never runs during SSR.
+- Chat threads are stored in the browser via store.ts; the Study Buddy server fn returns structured JSON (reply, sessions, tasks, notes) that the client applies.
