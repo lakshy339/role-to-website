@@ -6,4 +6,7 @@
 - [x] AI study plan generator page
 - [x] Polished PDF of project notes + palette for presentation
 - [x] Analytics for AI plan generation + sessions added
-- [ ] 3D animation redesign (waiting on user scope choice)
+- [x] 3D animation redesign
+- [ ] AI chatbot that can do app actions (add tasks, plans, notes...) by chat
+- [ ] Login, sign up, forgot password (Lovable Cloud)
+- [x] 3D Cozy Room + 3D accents everywhere (low-poly style)

@@ -180,3 +180,21 @@
 @keyframes glow { 0%,100% { opacity: .75 } 50% { opacity: 1 } }
 @keyframes steam { 0% { transform: translateY(0) scaleX(1); opacity: .6 } 100% { transform: translateY(-24px) scaleX(1.6); opacity: 0 } }
 @keyframes twinkle { 0%,100% { opacity: .3 } 50% { opacity: 1 } }
+
+/* ---------- 3D accents ---------- */
+.shapes3d { position: fixed; inset: 0; z-index: -1; pointer-events: none; perspective: 900px; overflow: hidden; }
+.shape3d { position: absolute; transform-style: preserve-3d; animation: spin3d var(--dur, 24s) linear infinite, bob3d 7s ease-in-out infinite alternate; }
+.shape3d > i { position: absolute; inset: 0; border-radius: 18%; border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent); background: color-mix(in oklab, var(--c) 70%, transparent); }
+.shape3d > i:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
+.shape3d > i:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.shape3d > i:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.shape3d > i:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.shape3d > i:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.shape3d > i:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+@keyframes spin3d { to { rotate: 1 1 0.4 360deg; } }
+@keyframes bob3d { from { translate: 0 0; } to { translate: 0 -40px; } }
+.page3d { perspective: 1400px; }
+.page3d > * { animation: page-in 0.6s cubic-bezier(.2,.8,.2,1) both; transform-origin: 50% 0; }
+@keyframes page-in { from { opacity: 0; transform: rotateX(-10deg) translateY(24px) translateZ(-60px); } to { opacity: 1; transform: none; } }
+main .glass { transition: transform 0.25s ease, box-shadow 0.25s ease; transform-style: preserve-3d; }
+@media (prefers-reduced-motion: reduce) { .shape3d, .page3d > * { animation: none; } main .glass { transform: none !important; } }

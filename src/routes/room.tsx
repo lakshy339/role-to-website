@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { ClientOnly } from "@tanstack/react-router";
+const Room3D = lazy(() => import("@/components/Room3D"));
 import { CloudRain, Trees, Coffee, Volume2, Play, Pause } from "lucide-react";
 import { PageHeader } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
@@ -40,7 +42,7 @@ function Room() {
         {(Object.keys(ENVS) as Env[]).map((k) => <Button key={k} variant={env === k ? "default" : "outline"} onClick={() => setEnv(k)}>{ENVS[k].label}</Button>)}
       </div>
       <div className="grid gap-5 lg:grid-cols-[1fr_280px]">
-        <Scene env={env} cfg={e} />
+        <ClientOnly fallback={<Scene env={env} cfg={e} />}><Suspense fallback={<Scene env={env} cfg={e} />}><Room3D env={env} /></Suspense></ClientOnly>
         <section className="glass space-y-5 p-5">
           <h2 className="flex items-center gap-2 font-semibold"><Volume2 size={18} /> Ambient sounds</h2>
           {SOUNDS.map(({ id, label, icon: Icon }) => (

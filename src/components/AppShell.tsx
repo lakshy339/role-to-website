@@ -1,4 +1,4 @@
-import { Link, Outlet } from "@tanstack/react-router";
+import { Link, Outlet, useLocation } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { LayoutDashboard, CalendarDays, ListTodo, Timer, NotebookPen, BarChart3, Armchair, Settings, Coffee, Sparkles } from "lucide-react";
 import { usePrefs } from "@/lib/store";
@@ -15,6 +15,13 @@ export const NAV = [
   { to: "/settings", label: "Settings", icon: Settings },
 ] as const;
 
+const SHAPES = [
+  { x: "8%", y: "70%", s: "70px", c: "var(--pink)", d: "26s" },
+  { x: "82%", y: "12%", s: "90px", c: "var(--lavender)", d: "32s" },
+  { x: "60%", y: "78%", s: "50px", c: "var(--sage)", d: "22s" },
+  { x: "35%", y: "8%", s: "40px", c: "var(--beige)", d: "28s" },
+];
+
 export function AppShell() {
   const [prefs] = usePrefs();
   useEffect(() => {
@@ -24,8 +31,34 @@ export function AppShell() {
     if (prefs.accent !== "pink") r.classList.add("accent-" + prefs.accent);
   }, [prefs.dark, prefs.accent]);
 
+  const path = useLocation({ select: (l) => l.pathname });
+  useEffect(() => {
+    let cur: HTMLElement | null = null;
+    const reset = () => { if (cur) { cur.style.transform = ""; cur.style.boxShadow = ""; cur = null; } };
+    const move = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest?.("main .glass") as HTMLElement | null;
+      if (el !== cur) reset();
+      if (!el || el.offsetHeight > 520) return;
+      cur = el; const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateZ(6px)`;
+      el.style.boxShadow = `${(-x * 16).toFixed(1)}px ${(14 - y * 10).toFixed(1)}px 32px -14px color-mix(in oklab, var(--primary) 35%, transparent)`;
+    };
+    if (window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+      window.addEventListener("pointermove", move); document.addEventListener("pointerleave", reset);
+    }
+    return () => { window.removeEventListener("pointermove", move); document.removeEventListener("pointerleave", reset); };
+  }, []);
+
   return (
     <div className="flex min-h-screen">
+      <div className="shapes3d" aria-hidden>
+        {SHAPES.map((sh, i) => (
+          <div key={i} className="shape3d" style={{ left: sh.x, top: sh.y, width: sh.s, height: sh.s, ["--s" as string]: sh.s, ["--c" as string]: sh.c, ["--dur" as string]: sh.d, animationDelay: `${-i * 3}s` }}>
+            {[0, 1, 2, 3, 4, 5].map((f) => <i key={f} />)}
+          </div>
+        ))}
+      </div>
       <aside className="glass sticky top-4 m-4 hidden h-[calc(100vh-2rem)] w-60 shrink-0 flex-col p-5 md:flex">
         <div className="mb-8 flex items-center gap-2">
           <div className="grid h-10 w-10 place-items-center rounded-2xl bg-pink text-primary"><Coffee size={20} /></div>
@@ -42,7 +75,7 @@ export function AppShell() {
         </nav>
       </aside>
       <main className="flex-1 px-4 pb-24 pt-6 md:px-6 md:pb-8">
-        <Outlet />
+        <div key={path} className="page3d"><Outlet /></div>
       </main>
       <nav className="glass fixed inset-x-2 bottom-2 z-50 flex justify-around p-2 md:hidden">
         {NAV.map(({ to, label, icon: Icon }) => (
