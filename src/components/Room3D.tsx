@@ -116,7 +116,7 @@ function FairyLights() {
   const ref = useRef<THREE.Group>(null);
   const cols = ["#FFE3A3", "#F7C1D6", "#D9CCF5", "#FFE3A3"];
   useFrame((s) => ref.current?.children.forEach((c, i) => { const m = (c as THREE.Mesh).material as THREE.MeshBasicMaterial; m.opacity = 0.65 + 0.35 * Math.sin(s.clock.elapsedTime * 2 + i); }));
-  return <group ref={ref}>{Array.from({ length: 22 }, (_, i) => { const x = -3.3 + i * 0.32; return <mesh key={i} position={[x, 3.75 - Math.sin((i / 21) * Math.PI) * 0.25, -2.9]}><sphereGeometry args={[0.04, 6, 6]} /><meshBasicMaterial color={cols[i % 4]} transparent /></mesh>; })}</group>;
+  return <group ref={ref}>{Array.from({ length: 22 }, (_, i) => { const x = -3.3 + i * 0.32; return <mesh key={i} position={[x, 3.75 - Math.sin((i / 21) * Math.PI) * 0.25, -2.9]}><sphereGeometry args={[0.04, 6, 6]} /><meshBasicMaterial color={cols[i % 4] ?? "#FFE3A3"} transparent /></mesh>; })}</group>;
 }
 
 function RoomScene({ env }: { env: Env3D }) {
