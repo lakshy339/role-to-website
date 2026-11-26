@@ -73,3 +73,18 @@ export interface ChatMsg { id: string; role: "user" | "assistant"; text: string;
 export interface ChatThread { id: string; title: string; updatedAt: number; messages: ChatMsg[]; }
 export const EMPTY_CHATS: ChatThread[] = [];
 export const useChats = () => usePersisted("chats", EMPTY_CHATS);
+
+export type BlockKind = "study" | "break" | "lunch" | "other";
+export interface RoutineBlock { id: string; start: string; end: string; title: string; kind: BlockKind; done: boolean; }
+export const EMPTY_ROUTINE: RoutineBlock[] = [];
+export const useRoutine = () => usePersisted("routine", EMPTY_ROUTINE);
+/** Minutes between two "HH:MM" times (0 if end is not after start). */
+export function blockMinutes(start: string, end: string): number {
+  const m = (t: string) => { const [h, mm] = t.split(":").map(Number); return (h ?? 0) * 60 + (mm ?? 0); };
+  return Math.max(0, m(end) - m(start));
+}
+/** Colour level for study hours vs goal: red below half, amber below goal, green at/over goal. */
+export function hoursLevel(hours: number, goal: number): "low" | "mid" | "good" {
+  if (hours >= goal) return "good";
+  return hours >= goal / 2 ? "mid" : "low";
+}

@@ -1,6 +1,7 @@
-import { Link, Outlet, useLocation } from "@tanstack/react-router";
+import { Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
+import logo from "@/assets/logo.png";
 import { useEffect } from "react";
-import { LayoutDashboard, CalendarDays, ListTodo, Timer, NotebookPen, BarChart3, Armchair, Settings, Coffee, Sparkles, MessageCircleHeart, LogIn, LogOut } from "lucide-react";
+import { LayoutDashboard, CalendarDays, ListTodo, Timer, NotebookPen, BarChart3, Armchair, Settings, Sparkles, MessageCircleHeart, LogIn, LogOut } from "lucide-react";
 import { usePrefs } from "@/lib/store";
 import { useUser } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
@@ -37,6 +38,9 @@ export function AppShell() {
 
   const user = useUser();
   const path = useLocation({ select: (l) => l.pathname });
+  const navigate = useNavigate();
+  const isPublic = path === "/auth" || path === "/reset-password";
+  useEffect(() => { if (user === null && !isPublic) void navigate({ to: "/auth", replace: true }); }, [user, isPublic, navigate]);
   useEffect(() => {
     let cur: HTMLElement | null = null;
     const reset = () => { if (cur) { cur.style.transform = ""; cur.style.boxShadow = ""; cur = null; } };
@@ -55,6 +59,15 @@ export function AppShell() {
     return () => { window.removeEventListener("pointermove", move); document.removeEventListener("pointerleave", reset); };
   }, []);
 
+  if (isPublic || !user) {
+    return (
+      <div className="min-h-screen px-4 py-8">
+        <div className="mx-auto mb-6 flex w-fit items-center gap-3"><img src={logo} alt="Cozy Study logo" width={56} height={56} className="h-14 w-14" /><span className="font-display text-2xl font-semibold">Cozy Study</span></div>
+        {isPublic ? <Outlet /> : <p className="text-center text-muted-foreground">Loading your cozy space…</p>}
+      </div>
+    );
+  }
+
   return (
     <div className="flex min-h-screen">
       <ProfileSync />
@@ -67,7 +80,7 @@ export function AppShell() {
       </div>
       <aside className="glass sticky top-4 m-4 hidden h-[calc(100vh-2rem)] w-60 shrink-0 flex-col p-5 md:flex">
         <div className="mb-8 flex items-center gap-2">
-          <div className="grid h-10 w-10 place-items-center rounded-2xl bg-pink text-primary"><Coffee size={20} /></div>
+          <img src={logo} alt="Cozy Study logo" width={44} height={44} className="h-11 w-11" />
           <div className="font-display font-semibold leading-tight">Cozy Study<br /><span className="text-xs font-normal text-muted-foreground">your study companion</span></div>
         </div>
         <nav className="flex flex-col gap-1">

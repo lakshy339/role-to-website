@@ -1,5 +1,5 @@
 // Generates ambient sounds live in the browser (no audio files needed) with the Web Audio API.
-export type SoundKind = "rain" | "forest" | "cafe";
+export type SoundKind = "rain" | "forest" | "cafe" | "calm";
 
 export class Ambient {
   private ctx: AudioContext | null = null;
@@ -22,6 +22,17 @@ export class Ambient {
     const src = this.noise(ctx, kind !== "rain");
     if (kind === "rain") { filter.type = "highpass"; filter.frequency.value = 900; }
     if (kind === "cafe") { filter.type = "lowpass"; filter.frequency.value = 600; }
+    if (kind === "calm") {
+      filter.type = "lowpass"; filter.frequency.value = 350;
+      // soft drone chord (A2, E3, C#4) that slowly breathes in and out
+      [110, 164.8, 277.2].forEach((f, i) => {
+        const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f;
+        const g = ctx.createGain(); g.gain.value = 0.12 / (i + 1);
+        const lfo = ctx.createOscillator(); lfo.frequency.value = 0.07 + i * 0.03;
+        const lg = ctx.createGain(); lg.gain.value = 0.05 / (i + 1);
+        lfo.connect(lg).connect(g.gain); o.connect(g).connect(gain); o.start(); lfo.start();
+      });
+    }
     if (kind === "forest") {
       filter.type = "bandpass"; filter.frequency.value = 500; filter.Q.value = 0.4;
       const chirp = () => {
