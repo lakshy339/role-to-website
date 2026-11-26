@@ -12,3 +12,7 @@
 - [x] 3D Cozy Room + 3D accents everywhere (low-poly style)
 
 - [x] Daily routine, study-material links, red/green progress, room girl+chair+fullscreen+calm sound, sign-in lock, logo
+- [ ] Track completed Pomodoro focus sessions
+- [ ] Verify sign-up, sign-in, password reset
+- [x] Remove Continue with Lovable button
+- [ ] Verify Study Buddy sessions -> planner

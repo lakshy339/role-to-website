@@ -1,7 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { useUser } from "@/lib/auth";
@@ -55,7 +54,7 @@ function AuthPage() {
     finally { setBusy(false); }
   };
 
-  const social = async (p: "google" | "lovable") => {
+  const social = async (p: "google") => {
     const r = await lovable.auth.signInWithOAuth(p, { redirect_uri: window.location.origin });
     if (r.error) toast.error(r.error.message ?? "Sign-in failed");
   };
@@ -85,7 +84,6 @@ function AuthPage() {
             <div className="flex items-center gap-3 text-xs text-muted-foreground"><div className="h-px flex-1 bg-border" />or<div className="h-px flex-1 bg-border" /></div>
             <div className="grid gap-2">
               <Button type="button" variant="outline" className="w-full border-[#747775] bg-[#FFFFFF] text-[#1F1F1F] hover:bg-[#F2F2F2] hover:text-[#1F1F1F]" onClick={() => social("google")}><GoogleG /> Continue with Google</Button>
-              <Button type="button" variant="outline" className="w-full" onClick={() => social("lovable")}><LovableMark /> Continue with Lovable</Button>
             </div>
           </>}
           <p className="text-center text-sm text-muted-foreground">

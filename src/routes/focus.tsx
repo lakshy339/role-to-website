@@ -38,6 +38,7 @@ function Focus() {
     const m = modeRef.current;
     if (m === "focus") {
       setSessions((all) => [...all, { id: uid(), date: todayKey(), minutes: MODES.focus.min, at: Date.now() }]);
+      window.__lovableEvents?.track?.("project.focus_session_completed", { minutes: MODES.focus.min });
       toast.success("Focus session complete! Time for a break 🌸");
     } else toast("Break over — ready to focus?");
     if (prefs.notifyTimer && typeof Notification !== "undefined" && Notification.permission === "granted") new Notification("Cozy Study Space", { body: m === "focus" ? "Session complete!" : "Break finished" });

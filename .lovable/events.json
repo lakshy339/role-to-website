@@ -43,6 +43,26 @@
           }
         }
       }
+    },
+    "project.focus_session_completed": {
+      "event_schema_version": 1,
+      "description": "A Pomodoro focus session ran to completion.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "minutes": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "minutes"
+        ],
+        "type": "object"
+      }
     }
   }
 }
