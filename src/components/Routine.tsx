@@ -23,7 +23,7 @@ const TEMPLATE: Omit<RoutineBlock, "id" | "done">[] = [
   { start: "15:30", end: "16:00", title: "Tea break & walk", kind: "break" },
   { start: "16:00", end: "17:30", title: "Practice questions", kind: "study" },
 ];
-const fmt = (m: number) => `${Math.floor(m / 60)}h ${m % 60 ? `${m % 60}m` : ""}`.trim();
+const fmt = (m: number) => [Math.floor(m / 60) ? `${Math.floor(m / 60)}h` : "", m % 60 ? `${m % 60}m` : ""].join(" ").trim() || "0m";
 
 export function Routine() {
   const [blocks, setBlocks] = useRoutine();

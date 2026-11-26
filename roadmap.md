@@ -10,3 +10,5 @@
 - [x] AI Study Buddy chatbot (threads in browser)
 - [x] Login, sign up, forgot password + saved profile
 - [x] 3D Cozy Room + 3D accents everywhere (low-poly style)
+
+- [x] Daily routine, study-material links, red/green progress, room girl+chair+fullscreen+calm sound, sign-in lock, logo
